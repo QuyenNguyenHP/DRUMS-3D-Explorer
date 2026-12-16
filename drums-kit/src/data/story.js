@@ -1,156 +1,163 @@
-// Customer / installer story: Overview (end-to-end data path) and On board (3D engine room).
+// Customer / installer story: Overview (DRUMS system + EDA vs EAD side by side) and Arrangement (3D engine room).
 // `hi` lists the overview nodes/links to highlight; `focus` lists cable ids (same ids as data/drawings.js).
+// Overview is one shared story for both models: the diagram shows EDA and EAD together.
+// Overview has no model choice: 3 views (the system, what is the same, what is different).
 
-export const overview = {
-  EDA: [
-    {
-      id: 'what', title: 'What DRUMS is', hi: 'all',
-      body: [
-        'DRUMS (Daikai Remote Ubiquitous Monitoring System) reads operating data from your generator engines, records it on board and sends it to shore, where you follow every engine in a web dashboard.',
-        'DRUMS only reads data. It does not control, start or stop any engine.',
-      ],
-      table: 'facts',
-    },
-    {
-      id: 'onboard', title: 'On board: engines to DRUMS', hi: ['src', 'l-src', 'drums', 'power', 'l-power'],
-      body: [
-        'Each engine control unit (ECU) gives its data over RS-422 (Modbus RTU). One TTYC-4C cable runs from each ECU to the DRUMS cabinet in the engine control room.',
-        'The cabinet is powered from the vessel primary supply (24 VDC / 6 A) with a backup supply. Three lamps on the door show both supplies, and the touch panel shows live engine values on board.',
-      ],
-    },
-    {
-      id: 'transfer', title: 'Sending data to shore', hi: ['drums', 'l-net', 'net', 'l-cloud', 'server'],
-      body: [
-        'DRUMS stores the readings in files, compresses and encrypts them, and sends them through the vessel internet (network server rack) to the Daikai server.',
-        'If the internet is down, DRUMS keeps recording on board.',
-      ],
-      flag: 'Recording and upload intervals are set per vessel. Tell me which values may be quoted to customers.',
-    },
-    {
-      id: 'shore', title: 'Dashboard on shore', hi: ['server', 'l-web', 'web', 'l-user', 'user'],
-      body: [
-        'Owners, superintendents and Daikai service log in to the DRUMS web dashboard: fleet overview, an engine page with live values, and history graphs for every channel.',
-      ],
-    },
-  ],
-  EAD: [
-    {
-      id: 'what', title: 'What DRUMS is', hi: 'all',
-      body: [
-        'DRUMS reads machinery data from your Alarm Monitoring System (AMS), records it on board and sends it to shore, where you follow it in a web dashboard.',
-        'DRUMS only reads from the AMS. It does not control any machinery.',
-      ],
-      table: 'facts',
-    },
-    {
-      id: 'onboard', title: 'On board: AMS to DRUMS', hi: ['src', 'l-src', 'drums', 'power', 'l-power'],
-      body: [
-        'The engines (DG#1–3) report to the AMS over RS-422 (Modbus RTU) through the existing vessel cabling from each ECU.',
-        'DRUMS sits on a compact plate inside the engine control room console, next to the AMS. It reads the AMS over Modbus TCP through one CAT6 cable.',
-        'It runs from two vessel 24 VDC supplies: a primary supply and a backup supply.',
-      ],
-    },
-    {
-      id: 'transfer', title: 'Sending data to shore', hi: ['drums', 'l-net', 'net', 'l-cloud', 'server'],
-      body: [
-        'DRUMS stores the readings in files, compresses and encrypts them, and sends them through the vessel internet to the Daikai server.',
-        'If the internet is down, DRUMS keeps recording on board.',
-      ],
-      flag: 'Recording and upload intervals are set per vessel. Tell me which values may be quoted to customers.',
-    },
-    {
-      id: 'shore', title: 'Dashboard on shore', hi: ['server', 'l-web', 'web', 'l-user', 'user'],
-      body: ['Owners, superintendents and Daikai service log in to the DRUMS web dashboard: fleet overview, engine pages with live values, and history graphs.'],
-    },
-  ],
-}
+const SHORE = ['net', 'l-cloud', 'server', 'ai', 'l-ai', 'web', 'l-web', 'user', 'l-user', 'keys']
+
+const story = [
+  {
+    id: 'system', title: 'DRUMS', hi: ['eda-drums', 'ead-drums', 'eda-lane', 'ead-lane'],
+    body: [
+      'DRUMS (Daikai Remote Ubiquitous Monitoring System) is a complete monitoring system, including a hardware unit on board that collects the engine or machinery data, and a platform on shore that stores, analyses and shows the data’s insights.',
+    ],
+    note: 'DRUMS only reads data. It never controls, starts or stops any engine or machinery.',
+    after: ['There are two models of DRUMS hardware units: EDA and EAD.'],
+  },
+  {
+    id: 'same', title: 'What the two models share',
+    hi: ['eda-lane', 'ead-lane', 'eda-drums', 'ead-drums', 'l-eda-net', 'l-ead-net', 'keys', ...SHORE],
+    body: [
+      'Both models are built around the same DRUMS CPU, a computer board made by Daikai.',
+      'Both send the data the same way: through the vessel internet to the Daikai data server.',
+    ],
+  },
+  {
+    id: 'diff', title: 'What is different',
+    hi: ['eda-lane', 'ead-lane', 'eda-src', 'ead-src', 'eda-ams', 'ead-ams', 'l-eda-src', 'l-eda-ams', 'l-ead-src', 'l-ead-ams', 'eda-drums', 'ead-drums'],
+    body: [
+      'DRUMS-EDA is our standard model.',
+      'The difference is where the data comes from: DRUMS-EDA collects data directly from the engines, while DRUMS-EAD collects data through the AMS. That decides the data quality, the data collection interval, the cost of the DRUMS unit and the installation work.',
+    ],
+    table: 'prosCons',
+  },
+]
+
+export const overview = { EDA: story, EAD: story }
+
+// Panel tables for the Overview
+export const layerRows = [
+  ['On board · hardware', 'DRUMS-EDA or DRUMS-EAD: reads, records, compresses, encrypts and sends the data', true],
+  ['Link', 'Vessel internet, encrypted files', false],
+  ['On shore · Daikai server', 'Secure storage of every reading', false],
+  ['On shore · analysis & AI', 'Trends, comparisons between engines, early warnings', false],
+  ['On shore · web dashboard', 'Fleet overview, engine pages with live values, history graphs', false],
+]
+
+export const sameRows = [
+  ['Job', 'Read, record on board, compress, encrypt, send to shore'],
+  ['Safety', 'Read only, never controls the machinery'],
+  ['Computer', 'DRUMS CPU (Daikai in-house board) and an industrial ethernet switch'],
+  ['Power', 'Two 24 VDC supplies, primary + backup, up to 6 A each, (FA-)TPYC-4 4 mm²'],
+  ['Internet', 'One network cable from the vessel network server rack'],
+  ['Offline', 'Keeps recording when the internet is down'],
+  ['Shore side', 'Same Daikai server, analysis & AI and web dashboard'],
+]
+
+// Pros and cons shown on the "What is different" view
+export const prosCons = [
+  {
+    id: 'EDA', title: 'DRUMS-EDA', tag: 'Standard',
+    pros: ['Raw data straight from each engine', 'Fast: data as often as every 2 seconds'],
+    cons: ['Only for newbuilding projects', 'Installation and wiring need more coordination between the shipyard, ship designer, AMS maker and Daikai'],
+  },
+  {
+    id: 'EAD', title: 'DRUMS-EAD',
+    pros: ['Simpler hardware', 'Simple installation'],
+    cons: ['Not raw engine data: the values come as the AMS provides them', 'Data rate is limited by the AMS'],
+  },
+]
+
+// [aspect, EDA, EAD]
+export const compareRows = [
+  ['Reads from', 'Each engine ECU directly (RS-422, Modbus RTU); also sends the data to the AMS', 'The AMS only (Modbus TCP)'],
+  ['Form', 'Wall cabinet 400 × 600 × 250 mm, IP65, about 20 kg', 'Back plate 313 × 313 mm'],
+  ['Place on board', 'On the ECR wall', 'Inside the AMS console in the ECR'],
+  ['New cables to the engines', 'One TTYC-4C per engine', 'None, the vessel’s AMS cabling is used'],
+  ['Inside', 'One data gateway per engine, 8-port switch, redundancy module', 'CPU and 5-port switch, no gateways'],
+  ['On board display', 'Touch panel and three supply lamps on the door', 'None (inside the console)'],
+  ['Shipyard cables', '2 × power, internet, AMS, one per engine', '2 × power, internet'],
+  ['Reference build', 'DONGBAC DB66-02', 'H-429, Passenger/Ro-Ro'],
+]
 
 export const storyPhotos = {
   ecr: 'photos/eda-in-ecr.jpg', front: 'photos/eda-photo-5.jpg', console: 'photos/ead-in-console.jpg', plate: 'photos/ead-h429-installed.jpg',
   dash: 'photos/dashboard.jpg', graph: 'photos/graph.jpg',
 }
 
+// Arrangement: a short tour per model: where DRUMS is, how it is installed, what it needs.
+// Technical detail (terminals, IPs, cable types) is kept out of these views on purpose.
 export const onboard = {
-  // order (user, 2026-11-28): DRUMS unit → DRUMS in the ECR → RS-422 engines → 24 VDC power → Ethernet cable → AMS to DRUMS Modbus TCP
   EDA: [
     {
-      id: 'cabinet', title: 'DRUMS-EDA', cam: 'cabinet', focus: 'all',
+      id: 'where', title: 'Where: the engine control room', cam: 'room', focus: 'all',
       body: [
-        '400 × 600 × 250 mm wall cabinet, IP65. Keep 600 mm free in front and 1300 mm below for service.',
-        'On the door: three supply lamps and the touch panel with live engine data. The cables enter through the cable entry plate at the bottom.',
-        'Tick Open cabinet door (top right) to look inside: isolating switches, breakers, power supply and redundancy module on the left, the three data gateways (DAG1–3), ethernet switch and DRUMS CPU on the top rail, line filters and the terminal block below. Hover a part to see its name.',
-      ],
-      table: 'facts',
-    },
-    {
-      id: 'room', title: 'DRUMS in the ECR', cam: 'room', focus: 'all',
-      body: [
-        'The DRUMS cabinet hangs on the wall of the engine control room (ECR). All its cables come from the engine room and the ECR, run on the cable tray and enter through the bottom of the cabinet.',
-        'Click any cable to see its type and both ends.',
+        'DRUMS-EDA is a wall cabinet in the engine control room (ECR).',
+        'Its cables come from the engine room and the ECR along the cable tray.',
       ],
     },
     {
-      id: 'engines', title: 'RS-422: engines to DRUMS', cam: 'engines', focus: ['ENG1', 'ENG2', 'ENG3'],
+      id: 'how', title: 'How it is installed', cam: 'cabinet', focus: 'all',
       body: [
-        'One TTYC-4C cable from each engine control unit (ECU 1–3) (terminals 11–15) to the DRUMS cabinet (terminals 33–47).',
-        'The TX and RX pairs are crossed between the two ends. The cable screen is earthed at the DRUMS end only.',
+        'The cabinet is mounted on the ECR wall. All cables come in from the bottom.',
+        'On the door: three power lamps and a touch screen with live engine data.',
+        'Tick Open cabinet door (top right) to look inside.',
       ],
-      table: 'cables',
     },
     {
-      id: 'power', title: '24 VDC power', cam: 'ecr', focus: ['PRI', 'BAK'],
-      body: ['Two 24 VDC supplies, up to 6 A each: the primary supply and the backup supply. Each one uses a (FA-)TPYC-4 4 mm² cable. Either supply alone keeps DRUMS running.'],
-      table: 'cables',
-    },
-    {
-      id: 'internet', title: 'Ethernet cable', cam: 'ecr', focus: ['NET'],
-      body: ['A CAT5/6 cable from the computer network server rack, on the cable tray and down the ECR wall, to LR1 gives DRUMS its internet connection.'],
-      table: 'cables',
-    },
-    {
-      id: 'ams', title: 'AMS to DRUMS: Modbus TCP', cam: 'ecr', focus: ['AMS'],
-      body: ['The AMS console connects to LR2 over Modbus TCP with a CAT5/6 cable. It runs under the ECR floor and up the wall into the cabinet.'],
-      table: 'cables',
+      id: 'needs', title: 'What DRUMS needs', cam: 'ecr', focus: 'all',
+      body: ['Only a few cables. Hover a line below to light up its cable.'],
+      table: 'needs',
     },
   ],
   EAD: [
     {
-      id: 'plate', title: 'DRUMS-EAD', cam: 'plate', focus: 'all',
+      id: 'where', title: 'Where: inside the AMS console', cam: 'room', focus: 'all',
       body: [
-        '313 × 313 mm back plate mounted inside the AMS console. From left to right on the DIN rail: isolating switch SW1, circuit breaker ECB1, power supply PS, DRUMS CPU and ethernet switch ES; line filter RF and terminal block TB below.',
-        'The AMS cable lands on CPU eth0, the internet cable on switch port 4, and the supplies on the terminal block.',
-      ],
-      table: 'facts',
-    },
-    {
-      id: 'room', title: 'DRUMS in the ECR', cam: 'room', focus: 'all',
-      body: [
-        'The engines (DG#1–3) already report to the AMS over RS-422 vessel cabling (yellow). DRUMS-EAD is a plate inside the AMS console in the engine control room and reads everything from the AMS.',
-        'Click any cable to see its type and both ends.',
+        'DRUMS-EAD is a small plate inside the AMS console in the engine control room (ECR).',
+        'The engines already send their data to the AMS on the ship’s own cables.',
       ],
     },
     {
-      id: 'engines', title: 'RS-422: engines to AMS', cam: 'engines', focus: ['DG1', 'DG2', 'DG3'],
+      id: 'how', title: 'How it is installed', cam: 'plate', focus: 'all',
       body: [
-        'Each engine control unit (ECU 1–3) is connected to the AMS over RS-422 by the existing vessel cabling, run on the cable tray into the engine control room.',
-        'This cabling belongs to the vessel / AMS maker. DRUMS needs no extra cable to the engines.',
+        'The plate is mounted inside the AMS console, next to the AMS, so it takes no extra space in the room.',
+        'Its cables are brought into the console.',
       ],
-      table: 'cables',
     },
     {
-      id: 'power', title: '24 VDC power', cam: 'ecr', focus: ['PRI', 'BAK'],
-      body: ['Two 24 VDC supplies, up to 6 A each, as on DRUMS-EDA: the primary supply and the backup supply on the ECR wall, each on a (FA-)TPYC-4 4 mm² cable run on the cable tray and down into the AMS console. Primary to terminals + / −, backup to spare terminals 3 (+) / 4 (−).'],
-      table: 'cables',
-    },
-    {
-      id: 'internet', title: 'Ethernet cable', cam: 'ecr', focus: ['NET'],
-      body: ['A CAT6 F/UTP cable from the computer network server rack, on the cable tray and down into the AMS console, to port 4 of the DRUMS ethernet switch. DRUMS gets its address by DHCP.'],
-      table: 'cables',
-    },
-    {
-      id: 'ams', title: 'AMS to DRUMS: Modbus TCP', cam: 'console', focus: ['AMS'],
-      body: ['Inside the AMS console, one CAT6 F/UTP cable from the AMS network port to DRUMS CPU eth0. DRUMS reads the AMS over Modbus TCP.'],
-      table: 'cables',
+      id: 'needs', title: 'What DRUMS needs', cam: 'ecr', focus: 'all',
+      body: ['Only a few cables. Hover a line below to light up its cable.'],
+      table: 'needs',
     },
   ],
+}
+
+// What DRUMS needs on board, per model: [colour, what, plain description, cable id prefix]
+export const needs = {
+  EDA: [
+    ['#e5484d', 'Power', 'Main and backup supply, 24 VDC', /^(PRI|BAK)$/],
+    ['#2f8ff0', 'Internet', 'One network cable from the server rack', /^NET$/],
+    ['#f2b705', 'Engine data', 'One cable from each engine', /^ENG\d$/],
+    ['#2f8ff0', 'AMS', 'One network cable: DRUMS sends the data to the AMS', /^AMS$/],
+  ],
+  EAD: [
+    ['#e5484d', 'Power', 'Main and backup supply, 24 VDC', /^(PRI|BAK)$/],
+    ['#2f8ff0', 'Internet', 'One network cable from the server rack', /^NET$/],
+    ['#2f8ff0', 'AMS', 'One short cable from the AMS, inside the console', /^AMS$/],
+  ],
+}
+
+// Plain name and one-line description of a cable, for the hover tip and click card
+export function plainCable(modelId, c) {
+  const n = c.id.match(/\d+$/)?.[0]
+  if (/^ENG/.test(c.id)) return { name: `Engine data · DG#${n}`, text: `From engine DG#${n} to DRUMS` }
+  if (/^DG/.test(c.id)) return { name: `Engine data · DG#${n}`, text: `From engine DG#${n} to the AMS, on the ship’s own cable` }
+  if (c.id === 'PRI') return { name: 'Main power', text: 'Main 24 VDC supply to DRUMS' }
+  if (c.id === 'BAK') return { name: 'Backup power', text: 'Backup 24 VDC supply to DRUMS' }
+  if (c.id === 'NET') return { name: 'Internet', text: 'From the network server rack to DRUMS' }
+  if (c.id === 'AMS') return modelId === 'EDA'
+    ? { name: 'AMS link', text: 'DRUMS sends the engine data to the AMS' }
+    : { name: 'AMS link', text: 'DRUMS reads the data from the AMS' }
+  return { name: c.id, text: '' }
 }

@@ -49,7 +49,7 @@ const Cyl = ({ p, r, l, c, rot = [0, 0, 0] }) => (
 )
 
 // ---------------------------------------------------------------- equipment
-function Genset({ x, z, n, ecuSub = 'RS-422 Modbus RTU' }) {
+function Genset({ x, z, n, ecuSub = 'engine data' }) {
   const blue = '#9cc9de', dark = '#6f8796'
   return (
     <group position={[x, 0, z]}>
@@ -171,9 +171,9 @@ function EcrSupplies() {
   return (
     <group>
       <Box p={[-1.68, 0.6, 5.4]} s={[0.5, 1.2, 0.6]} c="#3a3f46" />
-      <Label pos={[-1.2, 1.55, 5.4]} title="PRIMARY SUPPLY" sub="24 VDC / 6 A" h={0.2} accent="#e5484d" />
+      <Label pos={[-1.2, 1.55, 5.4]} title="MAIN POWER" sub="24 VDC" h={0.2} accent="#e5484d" />
       <Box p={[-1.7, 0.25, 6.15]} s={[0.45, 0.5, 0.55]} c="#2b3442" />
-      <Label pos={[-1.1, 0.75, 6.15]} title="BACKUP SUPPLY" sub="24 VDC / 6 A" h={0.2} accent="#e5484d" />
+      <Label pos={[-1.1, 0.75, 6.15]} title="BACKUP POWER" sub="24 VDC" h={0.2} accent="#e5484d" />
       <Box p={[-1.55, 1.0, 6.95]} s={[0.8, 2.0, 0.6]} c="#1e2834" />
       {[0, 1, 2, 3, 4].map((i) => <Box key={i} p={[-1.14, 0.5 + i * 0.3, 6.95]} s={[0.02, 0.12, 0.5]} c="#33465a" />)}
       <Label pos={[-1.0, 2.35, 6.95]} title="NETWORK SERVER RACK" sub="internet" h={0.2} accent="#2f8ff0" />
@@ -191,7 +191,7 @@ function EdaWorld({ state, doorOpen, n }) {
       <group position={[-1.93, L.cab[1], L.cab[2]]} rotation={[0, Math.PI / 2, 0]}>
         <CabinetAssembly m={models.EDA} doorOpen={doorOpen} />
       </group>
-      <Label pos={[-1.55, 2.25, 4.0]} title="DRUMS CABINET" sub="ECR wall, bottom ≥ 1.3 m" h={0.24} />
+      <Label pos={[-1.55, 2.25, 4.0]} title="DRUMS CABINET" sub="on the ECR wall" h={0.24} />
       <group position={[2.0, 0, 3.2]}>
         <Box p={[0, 0.45, 0]} s={[4.0, 0.9, 0.8]} c="#b6bcc3" />
         <Box p={[0, 1.08, -0.15]} s={[4.0, 0.55, 0.1]} c="#8f98a1" rotation={[-0.35, 0, 0]} />
@@ -203,7 +203,7 @@ function EdaWorld({ state, doorOpen, n }) {
         ))}
         <Label pos={[0, 1.85, 0]} title="AMS CONSOLE" sub="alarm & monitoring system" h={0.24} />
       </group>
-      <Label pos={[0.3, 0.12, 4.15]} title="AMS" sub="CAT5/6 · Modbus TCP → LR2" h={0.16} accent="#2f8ff0" />
+      <Label pos={[0.3, 0.12, 4.15]} title="AMS" sub="data from DRUMS" h={0.16} accent="#2f8ff0" />
       <EcrSupplies />
       {L.cables.map((c) => <CableTube key={c.id} c={c} state={state} />)}
     </group>
@@ -250,7 +250,7 @@ function EadWorld({ state, n }) {
   const L = useMemo(() => eadLayout(n), [n])
   return (
     <group>
-      <Room ecuSub="RS-422 → AMS" n={n} />
+      <Room ecuSub="data to AMS" n={n} />
       <group position={CON} rotation={[0, Math.PI, 0]}>
         {/* AMS console, rear doors open */}
         <Box p={[0, 0.02, 0]} s={[4.2, 0.04, 0.9]} c="#8f98a1" />
@@ -272,12 +272,12 @@ function EadWorld({ state, n }) {
         {/* AMS unit and DRUMS plate inside */}
         <Box p={[-0.75, 0.55, 0.2]} s={[0.8, 0.5, 0.3]} c="#566b84" />
         <pointLight position={[0, 0.65, -0.45]} intensity={2.2} distance={3} color="#eaf4ff" />
-        <Label pos={[-0.75, 1.3, -0.45]} title="AMS" sub="192.168.100.101 … .107" h={0.13} accent="#2f8ff0" />
+        <Label pos={[-0.75, 1.3, -0.45]} title="AMS" sub="data to DRUMS" h={0.13} accent="#2f8ff0" />
         {/* detailed EAD plate (same model as the Install tab), facing the open rear */}
         <group position={[0.55, 0.55, PLATE_Z]} rotation={[0, Math.PI, 0]}>
           <PlateAssembly m={models.EAD} />
         </group>
-        <Label pos={[0.55, 0.95, 0.1]} title="DRUMS-EAD" sub="plate 313 × 313 mm" h={0.11} />
+        <Label pos={[0.55, 0.95, 0.1]} title="DRUMS-EAD" sub="plate in the AMS console" h={0.11} />
       </group>
       <EcrSupplies />
       {L.cables.map((c) => <CableTube key={c.id} c={c} state={state} />)}

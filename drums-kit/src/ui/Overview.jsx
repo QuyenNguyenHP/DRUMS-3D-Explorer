@@ -1,13 +1,15 @@
-// End-to-end picture for customers: source → DRUMS → vessel internet → Daikai server → dashboard → users.
+// Combined picture for customers: DRUMS-EDA and DRUMS-EAD on board, the shared DRUMS platform on shore.
 const CY = '#19d3ff', AM = '#ff7a1a', YE = '#f5d90a', RD = '#ff4d4f', TX = '#dce7f2', MU = '#8aa0b6', CARD = '#101d2c', LN = '#2a4260'
 
-function Node({ id, on, x, y, w, h, title, sub, children }) {
+function Node({ id, on, x, y, w, h, title, sub, extra, children }) {
+  const up = extra ? 16 : 0
   return (
     <g className={`ov-node ${on(id) ? '' : 'dim'}`}>
       <rect x={x} y={y} width={w} height={h} rx={14} fill={CARD} stroke={on(id) ? CY : LN} strokeWidth={on(id) ? 1.8 : 1.2} />
       {children}
-      <text x={x + w / 2} y={y + h - 34} textAnchor="middle" fill={TX} fontSize={17} fontWeight={800}>{title}</text>
-      <text x={x + w / 2} y={y + h - 14} textAnchor="middle" fill={MU} fontSize={12.5}>{sub}</text>
+      <text x={x + w / 2} y={y + h - 34 - up} textAnchor="middle" fill={TX} fontSize={17} fontWeight={800}>{title}</text>
+      <text x={x + w / 2} y={y + h - 14 - up} textAnchor="middle" fill={MU} fontSize={12.5}>{sub}</text>
+      {extra && <text x={x + w / 2} y={y + h - 12} textAnchor="middle" fill={RD} fontSize={12} fontWeight={700}>{extra}</text>}
     </g>
   )
 }
@@ -16,8 +18,8 @@ function Link({ id, on, d, label, lx, ly, color = CY, sub }) {
     <g className={`ov-link ${on(id) ? '' : 'dim'}`}>
       <path d={d} fill="none" stroke={LN} strokeWidth={6} strokeLinecap="round" />
       <path d={d} fill="none" stroke={color} strokeWidth={2.6} strokeDasharray="8 10" className="flow" markerEnd={`url(#ovArr${color.slice(1)})`} />
-      {label && <text x={lx} y={ly} textAnchor="middle" fill={TX} fontSize={12.5} fontWeight={700}>{label}</text>}
-      {sub && <text x={lx} y={ly + 16} textAnchor="middle" fill={MU} fontSize={11.5}>{sub}</text>}
+      {label && <text x={lx} y={ly} textAnchor="middle" fill={TX} fontSize={12.5} fontWeight={700} className="ov-lbl">{label}</text>}
+      {sub && <text x={lx} y={ly + 16} textAnchor="middle" fill={MU} fontSize={11.5} className="ov-lbl">{sub}</text>}
     </g>
   )
 }
@@ -87,121 +89,147 @@ function PlateArt({ x, y }) {
   )
 }
 
-export default function Overview({ m, step, engines: n = 3 }) {
-  const eda = m.id === 'EDA'
-  const dgTitle = n <= 3 ? Array.from({ length: n }, (_, i) => `DG#${i + 1}`).join(' · ') : `DG#1 … DG#${n}  (${n} engines)`
-  const dgSub = `engine control unit (ECU 1–${n})`
+// ---- small art for the combined view
+function AmsArt({ x, y }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <rect width={150} height={112} rx={8} fill={F} stroke={LN} />
+      {[0, 1, 2].map((i) => <rect key={i} x={10 + i * 45} y={12} width={39} height={28} rx={3} fill="#0c3b52" stroke={CY} strokeWidth={0.8} />)}
+      {[0, 1, 2].map((i) => <path key={i} d={`M${14 + i * 45} 34 l8 -8 l6 4 l10 -12`} fill="none" stroke={CY} strokeWidth={1} opacity={0.8} />)}
+      {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <circle key={i} cx={20 + (i % 4) * 37} cy={60 + Math.floor(i / 4) * 26} r={6.5} fill={i === 2 ? '#ff5a5a' : '#3ddc84'} opacity={0.85} />)}
+    </g>
+  )
+}
+function AiArt({ x, y }) {
+  return (
+    <g transform={`translate(${x} ${y})`} fill="none">
+      <rect width={100} height={70} rx={6} fill={F} stroke={LN} />
+      {[18, 32, 24, 44, 38].map((h, i) => <rect key={i} x={10 + i * 13} y={60 - h} width={8} height={h} rx={1.5} fill={i === 3 ? AM : '#2a4260'} />)}
+      <path d="M10 30 L30 22 L50 26 L70 10 L90 14" stroke={CY} strokeWidth={1.6} />
+      <path d="M118 6 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4 z" fill={CY} opacity={0.9} />
+      <path d="M132 40 l2.5 6 l6 2.5 l-6 2.5 l-2.5 6 l-2.5 -6 l-6 -2.5 l6 -2.5 z" fill={AM} opacity={0.9} />
+    </g>
+  )
+}
+// lane = one on-board model
+function Lane({ y, h, sel, title, sub, tag }) {
+  const tw = title.length * 11.2
+  const subX = 60 + tw + 12 + (tag ? 86 : 0)
+  return (
+    <g className="ov-lane">
+      <rect x={40} y={y} width={700} height={h} rx={14} fill={sel ? 'rgba(25,211,255,0.05)' : 'rgba(255,255,255,0.01)'} stroke={sel ? CY : LN} strokeWidth={sel ? 1.6 : 1} />
+      <text x={60} y={y + 28} fill={sel ? CY : TX} fontSize={16} fontWeight={800} letterSpacing="0.04em">{title}</text>
+      {tag && <g transform={`translate(${60 + tw + 10} ${y + 13})`}>
+        <rect width={76} height={20} rx={10} fill="rgba(61,220,132,0.15)" stroke="#3ddc84" />
+        <text x={38} y={14} textAnchor="middle" fill="#3ddc84" fontSize={11} fontWeight={800} letterSpacing="0.08em">STANDARD</text>
+      </g>}
+      <text x={subX} y={y + 28} fill={MU} fontSize={13.5}>{sub}</text>
+    </g>
+  )
+}
+export default function Overview({ step, engines: n = 3 }) {
+  const dgTitle = n <= 3 ? Array.from({ length: n }, (_, i) => `DG#${i + 1}`).join(' · ') : `DG#1 … DG#${n}`
+  const dgSub = `${n} engines, ECU 1–${n}`
   const on = (id) => step.hi === 'all' || step.hi.includes(id)
   return (
     <section className="bench">
       <div className="bench-head">
         <div>
-          <div className="bench-title">{m.title} Topology</div>
+          <div className="bench-title">DRUMS — one system, two on-board models</div>
+          <div className="bench-sub">On board: DRUMS hardware (EDA or EAD) · On shore: the DRUMS platform</div>
         </div>
       </div>
       <div className="canvas-wrap ov-wrap">
-        <svg viewBox="0 0 1400 780" className="ov-svg" fontFamily="Inter, 'Segoe UI', sans-serif">
+        <svg viewBox="0 0 1400 800" className="ov-svg" fontFamily="Inter, 'Segoe UI', sans-serif">
           <defs>
             {[CY, AM, YE, RD].map((c) => (
               <marker key={c} id={`ovArr${c.slice(1)}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill={c} /></marker>
             ))}
           </defs>
           {/* zones */}
-          <rect x={20} y={30} width={900} height={730} rx={18} fill="rgba(25,211,255,0.03)" stroke={LN} strokeDasharray="8 6" />
-          <text x={44} y={62} fill={CY} fontSize={14} fontWeight={800} letterSpacing="0.16em">ON BOARD — ENGINE ROOM & ECR</text>
-          <rect x={950} y={30} width={430} height={730} rx={18} fill="rgba(255,176,46,0.03)" stroke={LN} strokeDasharray="8 6" />
-          <text x={974} y={62} fill={AM} fontSize={14} fontWeight={800} letterSpacing="0.16em">ON SHORE</text>
-
-          {/* source */}
-          <Node id="src" on={on} x={50} y={110} w={250} h={240} title={eda ? dgTitle : 'AMS'} sub={eda ? dgSub : 'alarm & monitoring system'}>
-            {eda
-              ? <GensetArt x={60} y={128} />
-              : <g transform="translate(95 128)">
-                <rect width={160} height={130} rx={8} fill="#1b2a3b" stroke={LN} />
-                {[0, 1, 2].map((i) => <rect key={i} x={12 + i * 48} y={14} width={40} height={30} rx={3} fill="#0c3b52" stroke={CY} strokeWidth={0.8} />)}
-                {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <circle key={i} cx={20 + (i % 4) * 40} cy={70 + Math.floor(i / 4) * 28} r={7} fill={i === 2 ? '#ff5a5a' : '#3ddc84'} opacity={0.85} />)}
-              </g>}
-          </Node>
-          {!eda && (
-            <Node id="src" on={on} x={50} y={430} w={250} h={230} title={dgTitle} sub={dgSub}>
-              <GensetArt x={60} y={446} />
-            </Node>
-          )}
-          {eda && (
-            <Node id="src" on={(id) => on('l-ams') || on(id)} x={50} y={410} w={250} h={210} title="AMS" sub="alarm & monitoring system">
-              {/* AMS console: four monitors on a sloped panel, desk below */}
-              <g transform="translate(83 426)">
-                <path d="M8 0 H176 L184 62 H0 Z" fill="#1b2a3b" stroke={LN} />
-                {[0, 1, 2, 3].map((i) => (
-                  <g key={i}>
-                    <rect x={12 + i * 42} y={8} width={36} height={26} rx={2} fill="#0c3b52" stroke={CY} strokeWidth={0.8} />
-                    <path d={`M${16 + i * 42} 28 l8 -8 l6 4 l10 -12`} fill="none" stroke={CY} strokeWidth={1} opacity={0.8} />
-                  </g>
-                ))}
-                {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <circle key={i} cx={20 + i * 21} cy={48} r={3.2} fill={i === 5 ? '#ff5a5a' : '#3ddc84'} opacity={0.85} />)}
-                <rect x={-4} y={62} width={192} height={60} rx={3} fill="#22344a" stroke={LN} />
-                <path d="M20 78 H70 M20 90 H60 M114 78 H164 M114 90 H154" stroke={LN} strokeWidth={2} />
-              </g>
-            </Node>
-          )}
-
-          {/* DRUMS */}
-          <Node id="drums" on={on} x={380} y={90} w={250} h={340} title="DRUMS" sub={eda ? 'wall cabinet in the ECR' : 'plate inside the ECR console'}>
-            {eda ? <CabinetArt x={440} y={108} /> : <PlateArt x={420} y={118} />}
-          </Node>
-          <Node id="power" on={on} x={380} y={560} w={250} h={110} title="Primary + backup" sub="24 VDC / 6 A each">
-            <g transform="translate(482 572)"><rect width={46} height={30} rx={4} fill="none" stroke={RD} strokeWidth={2} /><path d="M46 10 h5 v10 h-5" fill="none" stroke={RD} strokeWidth={2} /><path d="M20 6 l-6 10 h8 l-6 10" fill="none" stroke={RD} strokeWidth={2} /></g>
-          </Node>
-
-          {/* vessel internet */}
-          <Node id="net" on={on} x={710} y={150} w={180} h={200} title="Vessel internet" sub={eda ? 'network server rack' : 'ship network'}>
-            <g transform="translate(760 170)">
-              <rect width={80} height={110} rx={6} fill="#1b2a3b" stroke={LN} />
-              {[0, 1, 2, 3].map((i) => <g key={i}><rect x={8} y={10 + i * 25} width={64} height={16} rx={2} fill="#0d1825" stroke={LN} /><circle cx={64} cy={18 + i * 25} r={2.5} fill="#3ddc84" /></g>)}
-            </g>
-          </Node>
-
-          {/* shore */}
-          <Node id="server" on={on} x={990} y={110} w={170} h={200} title="Daikai server" sub="secure storage">
-            <g transform="translate(1040 130)">
-              {[0, 1, 2].map((i) => <g key={i}><rect y={i * 32} width={70} height={26} rx={4} fill="#1b2a3b" stroke={AM} strokeWidth={1.2} /><circle cx={58} cy={13 + i * 32} r={3} fill={AM} /></g>)}
-            </g>
-          </Node>
-          <Node id="user" on={on} x={1190} y={110} w={170} h={200} title="You" sub="owner · superintendent">
-            <g transform="translate(1275 165)" fill="none" stroke={TX} strokeWidth={2}>
-              <circle cx={0} cy={0} r={18} /><path d="M-32 52 c0 -26 64 -26 64 0" />
-            </g>
-          </Node>
-          <Node id="web" on={on} x={990} y={400} w={370} h={240} title="DRUMS web dashboard" sub="fleet overview · engine pages · history graphs">
-            <Img id="ovDash" href="photos/dashboard.jpg" x={1004} y={414} w={342} h={156} r={8} />
-          </Node>
-
-          {/* links */}
-          <Link id="l-src" on={on} d="M300 230 H372" label={eda ? 'RS-422' : 'Modbus TCP'} lx={338} ly={205} color={eda ? YE : CY} />
-          {!eda && <Link id="l-src" on={on} d="M175 430 V358" label="RS-422" lx={250} ly={392} color={YE} />}
-          {eda && <Link id="l-ams" on={on} d="M300 525 H340 V380 H372" label="Modbus TCP" lx={340} ly={455} color={CY} />}
-          <Link id="l-power" on={on} d="M505 560 V438" label="24 VDC" lx={560} ly={495} color={RD} />
-          <Link id="l-net" on={on} d="M630 250 H702" label="Ethernet" lx={668} ly={225} />
-          <Link id="l-cloud" on={on} d="M890 250 C935 250 945 210 982 210" label="encrypted files" sub="over the internet" lx={935} ly={300} color={AM} />
-          <Link id="l-web" on={on} d="M1075 310 V392" label="" lx={0} ly={0} color={AM} />
-          <Link id="l-user" on={on} d="M1275 400 V318" label="" lx={0} ly={0} color={AM} />
+          <rect x={20} y={30} width={900} height={750} rx={18} fill="rgba(25,211,255,0.03)" stroke={LN} strokeDasharray="8 6" />
+          <text x={44} y={62} fill={CY} fontSize={14} fontWeight={800} letterSpacing="0.16em">ON BOARD · DRUMS HARDWARE</text>
+          <rect x={950} y={30} width={430} height={750} rx={18} fill="rgba(255,176,46,0.03)" stroke={LN} strokeDasharray="8 6" />
+          <text x={974} y={62} fill={AM} fontSize={14} fontWeight={800} letterSpacing="0.16em">ON SHORE · DRUMS PLATFORM</text>
 
           {/* line colour legend */}
-          <g transform="translate(680 590)" fontSize={12.5}>
-            {[[RD, '24 VDC power'], [YE, 'RS-422 (Modbus RTU)'], [CY, 'Modbus TCP / Ethernet'], [AM, 'Data to shore']].map(([c, t], i) => (
-              <g key={t} transform={`translate(0 ${i * 24})`}>
-                <path d="M0 -4 H30" stroke={c} strokeWidth={3} strokeDasharray="6 5" /><text x={40} y={0} fill={TX}>{t}</text>
+          <g transform="translate(420 58)" fontSize={12}>
+            {[[RD, '24 VDC power', 0], [YE, 'RS-422', 120], [CY, 'Ethernet / Modbus TCP', 210], [AM, 'Data to shore', 390]].map(([c, t, dx]) => (
+              <g key={t} transform={`translate(${dx} 0)`}>
+                <path d="M0 -4 H24" stroke={c} strokeWidth={3} strokeDasharray="6 5" /><text x={31} y={0} fill={TX}>{t}</text>
               </g>
             ))}
           </g>
+
+          {/* ---- EDA lane ---- */}
+          <Lane y={80} h={335} sel={on('eda-lane')} title="DRUMS-EDA" sub="reads each engine directly" tag />
+          <Node id="eda-src" on={on} x={55} y={125} w={225} h={225} title={dgTitle} sub={dgSub}>
+            <g transform="translate(70 148) scale(0.86)"><GensetArt x={0} y={0} /></g>
+          </Node>
+          <Node id="eda-ams" on={on} x={325} y={250} w={170} h={150} title="AMS" sub="gets data from DRUMS">
+            <g transform="translate(355 264) scale(0.73)"><AmsArt x={0} y={0} /></g>
+          </Node>
+          <Node id="eda-drums" on={on} x={540} y={90} w={185} h={320} title="DRUMS-EDA" sub="wall cabinet · ECR" extra="24 VDC primary + backup">
+            <CabinetArt x={567} y={104} />
+          </Node>
+          <Link id="l-eda-src" on={on} d="M280 190 H532" label={`RS-422 · ${n} new cables`} lx={408} ly={172} color={YE} />
+          <Link id="l-eda-ams" on={on} d="M540 325 H503" label="Modbus TCP" lx={517} ly={300} />
+          <Link id="l-eda-net" on={on} d="M725 245 H835 V322" label="Ethernet" lx={782} ly={232} />
+
+          {/* ---- EAD lane ---- */}
+          <Lane y={435} h={330} sel={on('ead-lane')} title="DRUMS-EAD" sub="reads the engines through the AMS" />
+          <Node id="ead-src" on={on} x={55} y={500} w={225} h={225} title={dgTitle} sub={dgSub}>
+            <g transform="translate(70 523) scale(0.86)"><GensetArt x={0} y={0} /></g>
+          </Node>
+          <Node id="ead-ams" on={on} x={325} y={500} w={170} h={225} title="AMS" sub="alarm & monitoring">
+            <g transform="translate(335 530) scale(1)"><AmsArt x={0} y={0} /></g>
+          </Node>
+          <Node id="ead-drums" on={on} x={540} y={470} w={185} h={290} title="DRUMS-EAD" sub="plate in AMS console" extra="24 VDC primary + backup">
+            <PlateArt x={548} y={490} />
+          </Node>
+          <Link id="l-ead-src" on={on} d="M280 600 H317" label="RS-422" lx={302} ly={578} color={YE} />
+          <Link id="l-ead-ams" on={on} d="M495 600 H532" label="Modbus TCP" lx={517} ly={578} />
+          <Link id="l-ead-net" on={on} d="M725 600 H835 V528" label="Ethernet" lx={782} ly={588} />
+
+          {/* vessel internet, shared */}
+          <Node id="net" on={on} x={765} y={330} w={140} h={190} title="Vessel internet" sub="server rack">
+            <g transform="translate(795 345)">
+              <rect width={80} height={105} rx={6} fill="#1b2a3b" stroke={LN} />
+              {[0, 1, 2, 3].map((i) => <g key={i}><rect x={8} y={9 + i * 24} width={64} height={15} rx={2} fill="#0d1825" stroke={LN} /><circle cx={64} cy={16.5 + i * 24} r={2.5} fill="#3ddc84" /></g>)}
+            </g>
+          </Node>
+
           {/* key messages */}
-          <g transform="translate(680 470)" fontSize={13.5}>
-            {['Reads only, never controls', 'Keeps recording if offline', 'Encrypted before leaving ship'].map((t, i) => (
-              <g key={i} transform={`translate(0 ${i * 30})`}>
-                <circle cx={8} cy={-5} r={5} fill={CY} /><text x={20} y={0} fill={TX}>{t}</text>
+          <g className={`ov-node ${on('keys') ? '' : 'dim'}`} transform="translate(770 650)" fontSize={12.5}>
+            {['Reads only', 'Records offline', 'Encrypted'].map((t, i) => (
+              <g key={t} transform={`translate(0 ${i * 26})`}>
+                <circle cx={6} cy={-4} r={4.5} fill={CY} /><text x={17} y={0} fill={TX}>{t}</text>
               </g>
             ))}
           </g>
+
+          {/* ---- shore ---- */}
+          <Node id="server" on={on} x={975} y={90} w={175} h={190} title="Daikai server" sub="secure storage">
+            <g transform="translate(1027 110)">
+              {[0, 1, 2].map((i) => <g key={i}><rect y={i * 30} width={70} height={24} rx={4} fill="#1b2a3b" stroke={AM} strokeWidth={1.2} /><circle cx={58} cy={12 + i * 30} r={3} fill={AM} /></g>)}
+            </g>
+          </Node>
+          <Node id="ai" on={on} x={1185} y={90} w={175} h={190} title="Analysis & AI" sub="trends · early warnings">
+            <AiArt x={1200} y={118} />
+          </Node>
+          <Node id="web" on={on} x={975} y={320} w={385} h={260} title="DRUMS web dashboard" sub="fleet overview · engine pages · history graphs">
+            <Img id="ovDash" href="photos/dashboard.jpg" x={989} y={334} w={357} h={170} r={8} />
+          </Node>
+          <Node id="user" on={on} x={975} y={620} w={385} h={140} title="Owners · superintendents · Daikai" sub="any browser, anywhere">
+            <g transform="translate(1167 650)" fill="none" stroke={TX} strokeWidth={2}>
+              {[-60, 0, 60].map((dx) => <g key={dx} transform={`translate(${dx} 0)`}><circle cx={0} cy={0} r={11} /><path d="M-20 34 c0 -18 40 -18 40 0" /></g>)}
+            </g>
+          </Node>
+
+          <Link id="l-cloud" on={on} d="M905 425 H935 V185 H967" label="encrypted files" sub="over the internet" lx={884} ly={290} color={AM} />
+          <Link id="l-ai" on={on} d="M1150 185 H1177" color={AM} />
+          <Link id="l-web" on={on} d="M1062 280 V312" color={AM} />
+          <Link id="l-user" on={on} d="M1167 580 V612" color={AM} />
         </svg>
       </div>
     </section>

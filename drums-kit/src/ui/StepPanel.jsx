@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { shipScope } from '../data/steps.js'
-import { storyPhotos } from '../data/story.js'
+import { storyPhotos, layerRows, sameRows, compareRows, prosCons, needs } from '../data/story.js'
+import { models } from '../data/model.js'
 import { cablesFor, engText, engineNote } from '../data/engines.js'
 import { PowerSim, Rs485Sim, NetSim } from './Sims.jsx'
 
@@ -16,7 +17,7 @@ function useStored(key, init) {
 export default function StepPanel(props) {
   const { m, mode, step, idx, total, onPrev, onNext } = props
   const n = props.engines || 3
-  const eNote = mode !== 'install' && (step.table === 'facts' || step.table === 'cables' || step.table === 'shipScope') ? engineNote(m.id, n) : null
+  const eNote = mode !== 'install' && (step.table === 'facts' || step.table === 'cables' || step.table === 'shipScope') ? engineNote((mode === 'overview' && step.model) || m.id, n) : null
   const [photo, setPhoto] = useState(null)
   const unit = mode === 'install' ? 'STEP' : 'VIEW'
   const kicker = { install: 'INSTALL', onboard: 'ARRANGEMENT', overview: 'OVERVIEW' }[mode] || 'OVERVIEW'
@@ -36,6 +37,7 @@ export default function StepPanel(props) {
         {step.table && <Table name={step.table} {...props} />}
         {step.table2 && <Table name={step.table2} {...props} />}
         {step.note && <div className="note"><b>NOTE</b>{step.note}</div>}
+        {step.after?.map((p, i) => <p key={i} className="lead">{p}</p>)}
         {eNote && <div className="flag">⚑ {eNote}</div>}
         {step.flag && <div className="flag">⚑ <b>To confirm:</b> {step.flag}</div>}
         {step.sim === 'power' && <PowerSim m={m} power={props.power} setPower={props.setPower} pstate={props.pstate} />}
@@ -121,8 +123,58 @@ function Table(props) {
       return <><div className="sec">DOOR, BOTTOM COVER AND FRAME</div>{partRows(m.components.filter((c) => c.door || c.bottom || c.frame))}</>
     case 'stepParts':
       return <><div className="sec">PARTS IN THIS STEP</div>{partRows(comps(step.focus || []))}</>
-    case 'facts':
-      return <><div className="sec">{m.title} AT A GLANCE</div><table className="tbl"><tbody>{m.facts.map(([a, b]) => <tr key={a}><th>{a}</th><td>{T(b)}</td></tr>)}</tbody></table></>
+    case 'facts': {
+      const mm = (mode === 'overview' && step.model && models[step.model]) || m
+      return <><div className="sec">{mm.title} AT A GLANCE</div><table className="tbl"><tbody>{mm.facts.map(([a, b]) => <tr key={a}><th>{a}</th><td>{T(b)}</td></tr>)}</tbody></table></>
+    }
+    case 'layers':
+      return <><div className="sec">THE DRUMS SYSTEM</div><table className="tbl"><tbody>{layerRows.map(([a, b, mine]) => <tr key={a} className={mine ? 'mine' : ''}><th>{a}</th><td>{b}{mine && <div className="sub">← shown on this page</div>}</td></tr>)}</tbody></table></>
+    case 'same':
+      return <><div className="sec">SAME ON EDA AND EAD</div><table className="tbl"><tbody>{sameRows.map(([a, b]) => <tr key={a}><th>{a}</th><td>{b}</td></tr>)}</tbody></table></>
+    case 'needs': {
+      const ids = cablesFor(m.id, n).map((c) => c.id)
+      return (
+        <>
+          <div className="sec">WHAT DRUMS NEEDS ON BOARD</div>
+          <table className="tbl click needs">
+            <tbody>{needs[m.id].map(([c, what, text, re]) => {
+              const mine = ids.filter((id) => re.test(id))
+              return (
+                <tr key={what} onMouseEnter={() => props.setCableHover?.(mine[0])} onMouseLeave={() => props.setCableHover?.(null)} onClick={() => props.setSelCable?.(mine[0])}>
+                  <th><span className="nd" style={{ background: c }} />{what}</th><td>{T(text)}</td>
+                </tr>
+              )
+            })}</tbody>
+          </table>
+          {m.id === 'EAD' && <div className="hint">The cables from the engines to the AMS are the ship’s own. DRUMS needs no extra cable to the engines.</div>}
+        </>
+      )
+    }
+    case 'prosCons':
+      return (
+        <>
+          <div className="sec">PROS AND CONS</div>
+          <div className="pc">
+            {prosCons.map((x) => (
+              <div key={x.id} className="pc-card">
+                <div className="pc-head">{x.title}{x.tag && <span className="pc-tag">{x.tag}</span>}</div>
+                {x.pros.map((t) => <div key={t} className="pc-row pro"><b>+</b>{t}</div>)}
+                {x.cons.map((t) => <div key={t} className="pc-row con"><b>−</b>{t}</div>)}
+              </div>
+            ))}
+          </div>
+        </>
+      )
+    case 'compare':
+      return (
+        <>
+          <div className="sec">EDA VS EAD · DETAILS</div>
+          <table className="tbl cmp">
+            <thead><tr><th></th><th>DRUMS-EDA <span className="pc-tag">Standard</span></th><th>DRUMS-EAD</th></tr></thead>
+            <tbody>{compareRows.map(([a, b, c]) => <tr key={a}><th>{a}</th><td>{T(b)}</td><td>{T(c)}</td></tr>)}</tbody>
+          </table>
+        </>
+      )
     case 'terminals':
       return (
         <>

@@ -1,225 +1,232 @@
-# DRUMS Kit — presentation script
+# DRUMS Hardware — Presentation Script (v3)
 
-**For:** customers, buyers, installers and new colleagues.
-**Time:** about 10 minutes, plus questions.
-**How to read it:** say the text in normal type. Lines in *[brackets]* are what you click or point at; do not read them aloud.
-Short sentences, simple words. Pause at each "/".
-
----
-
-## 0. Opening (about 1 minute)
-
-*[Open the page. Tab: **Overview**. Model: **EDA**. View **01**.]*
-
-> Good morning, everyone. / Today I will show you **DRUMS**.
->
-> DRUMS means **Daikai Remote Ubiquitous Monitoring System**. / It lets you **watch your engines from the office**.
->
-> I will show you two pages. / First, **Overview**: what DRUMS does and where the data goes. / Then, **Arrangement**: where DRUMS sits on the ship and how we connect the cables.
->
-> We have **two models**. / *[point at MODEL: EDA / EAD]* / **DRUMS-EDA** is a small wall cabinet. It reads the engines directly. / **DRUMS-EAD** is a plate inside the AMS console. It reads the engines through the AMS.
-
-*[Point at the ENGINES box (top right).]*
-
-> Here you can set the number of engines on your ship, from two to six. / The pictures and cable lists change with it.
+**For:** customers, ship owners, shipyards and new colleagues
+**Time:** about 7 minutes with the page, or 1 minute without it
+**Older versions:** `DRUMS-presentation-script-v1.md`, `DRUMS-presentation-script-v2.md`
 
 ---
 
-## Part 1 — Overview (about 3.5 minutes)
+## How to use this script
 
-### View 01 · What DRUMS is
-
-*[Whole diagram is lit. Move your hand from left to right.]*
-
-> This is the full picture, / from the **engine room**, / to **your screen** on shore.
->
-> On the left is the **ship**. / On the right is the **shore**.
->
-> DRUMS reads the engine data, / keeps it on board, / and sends it to shore. / Then you can see every engine in a **web dashboard**.
->
-> One important point: / **DRUMS only reads data.** / It does **not** control the engines. / It cannot start or stop anything.
-
-*[Point at the three key lines in the middle.]*
-
-> Three things to remember: / it **reads only**, / it **keeps recording** if the internet is down, / and the data is **encrypted** before it leaves the ship.
-
-*[Point at the colour key.]*
-
-> The line colours: / **red** is power, / **yellow** is RS-422 from the engines, / **blue** is network cable, / **orange** is data going to shore.
-
-### View 02 · On board
-
-*[Click **02** in the bottom bar. The ship side lights up.]*
-
-**EDA:**
-> On the ship, / each engine has an **engine control unit**, we call it the **ECU**. / One **yellow RS-422 cable** goes from each ECU to the DRUMS cabinet.
->
-> The **AMS** also connects to DRUMS, with a **network cable**.
->
-> DRUMS has **two power supplies**: / a **primary supply** and a **backup supply**, / both **24 volts DC**. / If one is lost, the other keeps DRUMS running.
-
-**EAD:** *[switch the model to EAD]*
-> With EAD, the engines are already connected to the **AMS**. / So DRUMS does **not** need any new cable to the engines. / DRUMS reads everything **from the AMS**, with **one network cable**. / Power is the same as EDA: / a primary and a backup supply, 24 volts DC.
-
-*[Switch back to EDA.]*
-
-### View 03 · Sending data to shore
-
-*[Click **03**.]*
-
-> DRUMS saves the readings in **files**. / It makes them small, / **locks them with encryption**, / and sends them through the **ship's internet** to the **Daikai server**.
->
-> If the internet stops, / **no problem**. / DRUMS keeps recording on board, / and sends the data later.
-
-### View 04 · Dashboard on shore
-
-*[Click **04**. Point at the dashboard picture.]*
-
-> On shore, / **owners**, **superintendents** and **Daikai service** log in to the **DRUMS web dashboard**.
->
-> You see the **whole fleet**, / a **page for each engine** with live values, / and **history graphs** for every signal.
->
-> So you can check your engines **anytime**, **from anywhere**.
+- **Say** the lines that start with `>`. A **/** is a short pause, so take a breath there.
+- *[Lines in brackets]* tell you what to click or point at. **Don't** read them out.
+- **Bold words** are the key words. If you forget a sentence, say the bold words and the meaning still comes through.
+- *Italic words* are linking words such as *First of all*, *So*, *On the other hand*. They make the speech flow and give you a second to think, so keep them even when you change the rest.
+- Learn it in this order:
+  1. The **3 key messages**
+  2. The **1-minute version**
+  3. The **full version**
 
 ---
 
-## Part 2 — Arrangement (about 5 minutes)
+## The 3 key messages (learn these first)
 
-*[Click the **Arrangement** tab. This is a 3D view.]*
-
-> Now let me show you **where DRUMS goes on the ship**, / and **how the cables run**.
->
-> This is a 3D picture. / You can **drag** to turn it, / **scroll** to zoom, / and **click any cable** to see what it is and where it goes.
-
-### DRUMS-EDA
-
-#### View 01 · DRUMS-EDA
-
-*[Model **EDA**. View **01**: the cabinet.]*
-
-> This is the **DRUMS-EDA cabinet**. / It is **400 by 600 millimetres**, / and it is **IP65**, so it is protected from dust and water.
->
-> On the door you see **three lamps** for the power supplies, / and a **touch screen** with live engine data.
-
-*[Tick **Open cabinet door**.]*
-
-> Let me open the door. / Inside, on the left, are the **switches and power parts**. / On the top rail are the **data gateways**, one for each engine, / the **network switch**, / and the **DRUMS computer**. / At the bottom is the **terminal block**, where the ship cables land.
-
-*[Untick the door.]*
-
-#### View 02 · DRUMS in the ECR
-
-*[Click **02**.]*
-
-> The cabinet hangs on the wall of the **engine control room**, the **ECR**.
->
-> All cables come on the **cable tray**, / go down the wall, / and enter from the **bottom of the cabinet**.
->
-> Please keep **600 millimetres free in front**, / and mount the cabinet with its bottom at **1.3 metres or more**, / so the service engineer can work easily.
-
-#### View 03 · RS-422: engines to DRUMS
-
-*[Click **03**. Yellow cables light up. Click one yellow cable.]*
-
-> These **yellow cables** carry the engine data. / There is **one cable per engine**, / type **TTYC-4C**, / from the ECU, / along the cable tray, / into the DRUMS cabinet.
->
-> When I click a cable, / you see its type, / and where it starts and ends.
-
-#### View 04 · 24 VDC power
-
-*[Click **04**. Red cables light up.]*
-
-> These **red cables** are power. / One from the **primary supply**, / one from the **backup supply**. / Each one is **24 volts DC, up to 6 amps**, / on a **TPYC-4, 4 square millimetre** cable.
-
-#### View 05 · Ethernet cable
-
-*[Click **05**.]*
-
-> This **blue cable** comes from the ship's **network server rack**. / It gives DRUMS its **internet connection**.
-
-#### View 06 · AMS to DRUMS: Modbus TCP
-
-*[Click **06**.]*
-
-> And this **blue cable** links the **AMS** to DRUMS. / It runs **under the ECR floor** / and up the wall into the cabinet.
-
-### DRUMS-EAD
-
-*[Click model **EAD**.]*
-
-#### View 01 · DRUMS-EAD
-
-> This is **DRUMS-EAD**. / It is a **small plate**, **313 by 313 millimetres**, / mounted **inside the AMS console**.
->
-> On it, from left to right: / the **switch**, / the **breaker**, / the **power supply**, / the **DRUMS computer**, / and the **network switch**. / The **terminal block** is below.
-
-#### View 02 · DRUMS in the ECR
-
-*[Click **02**.]*
-
-> The AMS console stands in the **engine control room**. / DRUMS sits **inside it**, **next to the AMS**.
-
-#### View 03 · RS-422: engines to AMS
-
-*[Click **03**.]*
-
-> These **yellow cables** go from each engine to the **AMS**. / This is the **ship's own cabling**, from the AMS maker. / **DRUMS does not need any extra cable to the engines.**
-
-#### View 04 · 24 VDC power
-
-*[Click **04**.]*
-
-> Power is **the same as EDA**: / a **primary** and a **backup** supply, **24 volts DC**. / They come from the ECR wall, / along the cable tray, / and into the console. / The primary lands on **plus and minus**, / the backup on **terminals 3 and 4**.
-
-#### View 05 · Ethernet cable
-
-*[Click **05**.]*
-
-> One network cable from the **server rack** to **port 4** of the DRUMS network switch. / This is the internet. / DRUMS gets its address **automatically**.
-
-#### View 06 · AMS to DRUMS: Modbus TCP
-
-*[Click **06**.]*
-
-> And **inside the console**, / **one short network cable** from the **AMS** to the **DRUMS computer**. / That is how DRUMS reads all the data.
+1. **DRUMS is a complete system:** / hardware on board, / and a platform on shore.
+2. **Both models share the same core:** / the same DRUMS CPU, / and the same way to send data to shore.
+3. **The difference is where the data comes from:** / EDA reads the **engines directly**, / EAD reads **through the AMS**. / **EDA is our standard.**
 
 ---
 
-## 3. Closing (about 30 seconds)
+## Part A — The 1-minute version (no screen needed)
 
-*[Go back to **Overview**, view **01**.]*
+Use this when someone asks *"What is DRUMS hardware?"* at a meeting, on the phone, or during a coffee break.
 
-> So, to sum up:
+> *Well,* / **DRUMS** stands for **Daikai Remote Ubiquitous Monitoring System**.
 >
-> **One**, / DRUMS **reads** your engine data. It never controls.
-> **Two**, / it **records** on board, even without internet.
-> **Three**, / it sends the data **safely** to shore.
-> **Four**, / you see your engines **anytime**, **anywhere**.
+> *Simply put,* / it is a **complete monitoring system**. / *On board,* / a **hardware unit** collects the data from the engines and machinery. / *Then,* / it sends the data through the **ship's internet** / to our **platform on shore**, / where we **store** it, / **analyse** it, / and show you the **insights**.
 >
-> For the ship, / the installation is simple: / **power**, / **one network cable** for the internet, / and the **data cables**.
+> *And one important point:* / DRUMS **only reads data**. / It **never controls** the engines.
 >
-> Thank you. / Any questions?
+> *Now, for the hardware,* / we have **two models**. / *Both of them* use the **same DRUMS computer**, / and send data to shore **the same way**. / *The only real difference* is **where the data comes from**.
+>
+> **DRUMS-EDA**, / *which is our standard model,* / reads the data **directly from the engines**. / *So* you get **raw data**, / as often as **every two seconds**.
+>
+> **DRUMS-EAD**, / *on the other hand,* / reads the data **through the AMS**. / *So* the hardware is **simpler**, / and the installation is **easier**.
+>
+> *In short:* / **EDA for the best data**, / **EAD for a simple installation.**
 
 ---
 
-## Short answers to common questions
+## Part B — The full version, with the page (about 7 minutes)
+
+### Opening (30 seconds)
+
+*[Open the page. Tab **Overview**, view **01**.]*
+
+> *Good morning, everyone,* / and *thank you* for your time.
+>
+> *Today,* / I'd like to introduce **DRUMS**, / and *in particular,* / the **hardware we install on board**.
+>
+> *I'll keep it simple.* / *First,* / what DRUMS is. / *Then,* / our two hardware models: / **what they share**, / and **how they differ**. / *And finally,* / **where we install DRUMS on the ship.**
+
+---
+
+### Overview · View 01 · DRUMS (1 minute)
+
+*[The two DRUMS boxes are lit. Move your hand from the blue ON BOARD area to the orange ON SHORE area.]*
+
+> *So,* / what is DRUMS?
+>
+> DRUMS stands for **Daikai Remote Ubiquitous Monitoring System**. / It is a **complete monitoring system**, / *and it has two parts.*
+>
+> *[point left]* *On board,* / there is a **hardware unit**. / Its job is to **collect the data** / from the engines and machinery.
+>
+> *[point right]* *On shore,* / there is our **DRUMS platform**. / It **stores** the data, / **analyses** it, / and shows you the **insights**.
+
+*[Point at the NOTE box.]*
+
+> *Now, one thing I always want to make clear:* / DRUMS **only reads data**. / It **never controls**, / **starts** / or **stops** / any engine or machinery. / *So* it is **completely safe** for your ship's operation.
+
+*[Point at the two lit boxes, top then bottom.]*
+
+> *And for the hardware,* / there are **two models**: / **DRUMS-EDA** / *[top]* / and **DRUMS-EAD** / *[bottom]*.
+
+---
+
+### Overview · View 02 · What the two models share (1 minute)
+
+*[Click **Next**. The two DRUMS boxes, the internet and the whole shore side are lit.]*
+
+> *Before we look at the differences,* / let's see **what the two models have in common.**
+>
+> *[point at both DRUMS boxes]* *First of all,* / both models are built around **the same DRUMS CPU**, / a **computer board made by Daikai**. / *In other words,* / the **heart** of both units is **the same**.
+>
+> *[follow the line with your hand: DRUMS → Vessel internet → Daikai server]* *Second,* / both send the data **the same way**: / *from* the DRUMS unit, / *through* the **ship's internet**, / *to* the **Daikai data server**.
+>
+> *[point at the shore side]* *So,* / *whichever model you choose,* / you get **the same platform** on shore, / and **the same dashboard**.
+
+---
+
+### Overview · View 03 · What is different (2 minutes)
+
+*[Click **Next**. The two lanes are lit. Point at the green **STANDARD** label next to DRUMS-EDA.]*
+
+> *Now,* / **what is different?**
+>
+> *First,* / **DRUMS-EDA** is our **standard model**.
+>
+> *The difference is* **where the data comes from.**
+>
+> *[follow the yellow line in the top lane]* **DRUMS-EDA** collects data **directly from the engines**. / *[point at the arrow DRUMS → AMS]* *And on top of that,* / it can also **send the engine data to the AMS**.
+>
+> *[point at the bottom lane: AMS → DRUMS-EAD]* **DRUMS-EAD**, / *on the other hand,* / collects the data **through the AMS**.
+>
+> *And this one difference* / decides **four things**: / the **data quality**, / the **collection interval**, / the **cost** of the DRUMS unit, / and the **installation work**.
+
+*[Point at the DRUMS-EDA card under PROS AND CONS.]*
+
+> *Let's start with EDA.* / *The good side:* / we get **raw data** / straight from **each engine**, / and it is **fast**: / as often as **every two seconds**.
+>
+> *The other side:* / EDA is **only for newbuilding projects**, / *because* the installation and wiring / need **more coordination** / between the **shipyard**, / the **ship designer**, / the **AMS maker**, / and **Daikai**.
+
+*[Point at the DRUMS-EAD card.]*
+
+> *Now, EAD.* / *The good side:* / the hardware is **simpler**, / and the installation is **simple** too.
+>
+> *The other side:* / the data is **not raw engine data**. / We get the values **as the AMS provides them**, / *and* the **data rate is limited by the AMS**.
+
+> *So, to sum up this part:* / if you want **the best data** / on a **new ship**, / **EDA** is the answer. / *But* if you want a **simple installation**, / and the **AMS data is enough** for you, / **EAD** is a good choice.
+
+---
+
+### Arrangement · Where DRUMS goes, how it is installed, what it needs (2 minutes)
+
+*The page has three views per model: **Where**, **How it is installed**, **What DRUMS needs**. Just follow them.*
+
+*[Click the **Arrangement** tab. Model **EDA**.]*
+
+> *Now, let me show you* **where DRUMS goes on the ship.**
+
+#### DRUMS-EDA
+
+*[View **01 · Where: the engine control room**. Point at the cabinet on the ECR wall.]*
+
+> **Where?** / DRUMS-EDA is a **cabinet** / that hangs on the **wall of the engine control room**, / the **ECR**. / *As you can see,* / its cables come from the **engine room** / along the **cable tray**.
+
+*[Click **Next**: view **02 · How it is installed**. Tick **Open cabinet door** for 2 seconds, then untick it.]*
+
+> **How is it installed?** / *Very simply,* / it is **mounted on the wall**, / and *all the cables* come in **from the bottom**. / *On the door,* / the crew can see **live engine data** / on a **touch screen**.
+
+*[Click **Next**: view **03 · What DRUMS needs**. Hover each line of the list on the right to light up its cable.]*
+
+> **And what does DRUMS need?** / *Just a few cables:*
+> *first,* / **power**: / a **main** and a **backup** supply, / *[red]*
+> *second,* / an **internet cable**, / *[blue]*
+> *third,* / the **data cables** from the engines, / *[yellow]*
+> *and finally,* / one network cable **to the AMS**. / *[blue]*
+
+#### DRUMS-EAD
+
+*[Switch the model to **EAD**, then click view **01** in the bottom bar.]*
+
+> *And here is* **DRUMS-EAD.**
+>
+> **Where?** / It sits **inside the AMS console**, / in the same engine control room.
+
+*[Click **Next**: view **02 · How it is installed**.]*
+
+> **How is it installed?** / It is a **small plate**, / mounted **next to the AMS**, / *so* it takes **no extra space** in the room.
+
+*[Click **Next**: view **03 · What DRUMS needs**.]*
+
+> **What does it need?** / *Again,* / **power**, / main and backup, / **an internet cable**, / *and* just **one short cable** from the AMS. / *The engine cables are already there,* / *so* **that's all**.
+
+---
+
+### Closing (30 seconds)
+
+*[Go back to **Overview**, view **02**, so the whole chain is lit.]*
+
+> *So, let me wrap up.*
+>
+> *One:* / DRUMS is a **complete system**: / **hardware on board**, / **platform on shore**.
+>
+> *Two:* / both models share the **same DRUMS CPU**, / and send data to shore **the same way**.
+>
+> *Three:* / **EDA**, our **standard**, / reads the engines **directly**, / with **raw data every two seconds**. / **EAD** reads **through the AMS**, / with **simpler hardware** and a **simple installation**.
+>
+> *And finally,* / on board, / DRUMS only needs **power**, / **internet**, / and **its data cable**.
+>
+> *Thank you very much.* / *I'm happy to take any questions.*
+
+---
+
+## Quick answers to common questions
+
+Each answer starts with a short opener, which buys you a second to think.
 
 | Question | Answer |
 |---|---|
-| Can DRUMS stop or change my engine? | No. DRUMS only reads data. It never controls anything. |
-| What if the ship has no internet for a while? | DRUMS keeps recording on board and sends the data later. |
-| Is the data safe? | Yes. It is encrypted before it leaves the ship. |
-| Which model do I need? | **EDA** if DRUMS reads the engines directly. **EAD** if the engines are already on the AMS. |
-| How many engines? | The page shows 2 to 6. Our drawings today are for 3 engines; for more, we confirm the details for your ship. |
-| What does the shipyard supply? | The cables to DRUMS: power (primary and backup), network, and for EDA the engine cables. Daikai connects them inside DRUMS and starts the system. |
-| How often is data recorded and sent? | It is set for each vessel. *(Give the values only after they are approved.)* |
+| Which model do I need? | *Good question.* / For a **new ship** and the **best data**, / **EDA**, our standard. / If the **AMS data is enough** / and you want a **simple installation**, / **EAD**. / *Either way,* / we **check your ship's drawings** first. |
+| Can DRUMS control my engines? | *No, never.* / DRUMS **only reads data**. / It cannot start, stop or change anything. |
+| What if the ship loses internet? | *No problem.* / DRUMS **keeps recording on board**, / and sends the data **later**. |
+| Is the data safe? | *Yes.* / The data is **encrypted** / before it leaves the ship. |
+| Can EDA go on an existing ship? | *EDA is for newbuilding projects,* / *because* the wiring is planned with the **shipyard**, **designer** and **AMS maker**. / *For an existing ship,* / let's **check the drawings together**. |
+| What does the shipyard prepare? | *Just the cables to DRUMS:* / **power**, / **internet**, / and the **data cable**. / *Then* Daikai connects and starts the system. |
 
 ---
 
-## Tips for the presenter
+## Linking words toolbox
 
-- **Say it slowly.** Stop for one second at each "/".
-- **Point, then talk.** Click the view first, wait for the picture to settle, then speak.
-- **Use the colours.** People remember "red is power, yellow is engines, blue is network".
-- **For a printout,** use **Poster view → Save PNG** on the Arrangement page.
-- **Keep internal details out.** Terminal numbers, IP addresses and core colours are for installers, not for buyers.
+When you forget the next sentence, start with one of these. They give you time to think and sound natural.
+
+| To… | Say… |
+|---|---|
+| Start | *Well,* / *So,* / *Let me start with…* |
+| Add a point | *First of all,* / *Second,* / *On top of that,* / *And also,* |
+| Explain | *In other words,* / *Simply put,* / *What this means is…* |
+| Compare | *On the other hand,* / *While…* / *Compared with EDA,* |
+| Give a reason | *because* / *That's why…* / *So…* |
+| Move on | *Now,* / *Next,* / *Let's look at…* |
+| Finish | *To sum up,* / *In short,* / *So, let me wrap up.* |
+
+---
+
+## Practice tips
+
+1. **Day 1:** say the **3 key messages** out loud, 5 times.
+2. **Day 2:** practise the **1-minute version** without looking at the page.
+3. **Day 3:** do the **full version** with the page open, clicking as you go.
+4. **Click first, then talk.** Wait one second for the picture to settle.
+5. **Use the colours** when you point: *red is power, yellow is engine data, blue is network, orange goes to shore.*
+6. If you lose your place, say ***"So, in short…"*** / and repeat the **3 key messages**.

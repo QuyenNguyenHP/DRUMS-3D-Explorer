@@ -201,3 +201,22 @@ p.lead { line-height: 1.6; font-size: 14px; color: #c3d2e0; margin: 0 0 10px; }
 .eng-count input { width: 34px; text-align: center; background: var(--bg2); border: 1px solid var(--line2); border-radius: 6px; color: var(--text); font: 700 13px/1 Inter, Segoe UI, Arial; padding: 5px 0; -moz-appearance: textfield; }
 .eng-count input::-webkit-outer-spin-button, .eng-count input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 .eng-count button:disabled { opacity: 0.35; cursor: default; }
+
+@media(max-width: 800px) { .top { flex-wrap: wrap; gap: 10px; } }
+
+/* Overview: EDA and EAD side by side */
+.ov-svg .ov-lbl { paint-order: stroke; stroke: #08111b; stroke-width: 5px; stroke-linejoin: round; }
+.tbl.cmp th, .tbl.cmp td { width: auto; }
+.tbl.cmp thead th.on { color: var(--cyan); }
+.tbl.cmp td.on { background: rgba(25, 211, 255, 0.06); }
+.tbl tr.mine th, .tbl tr.mine td { color: var(--cyan); }
+.pc { display: grid; gap: 10px; }
+.pc-card { border: 1px solid var(--line2); border-radius: 10px; padding: 10px 12px; background: var(--bg2); }
+.pc-head { font-weight: 800; letter-spacing: 0.04em; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+.pc-tag { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--green); border: 1px solid var(--green); background: rgba(61, 220, 132, 0.12); border-radius: 999px; padding: 1px 8px; font-weight: 800; }
+.pc-row { display: flex; gap: 8px; font-size: 13px; line-height: 1.45; padding: 3px 0; }
+.pc-row b { width: 14px; flex: none; text-align: center; }
+.pc-row.pro b { color: var(--green); }
+.pc-row.con b { color: var(--red); }
+.tbl.needs th { width: 30%; white-space: nowrap; }
+.tbl.needs .nd { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; vertical-align: middle; }

@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Build caches and logs
+.vite/
+*.log
+npm-debug.log*
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Local feedback data (kept outside the repo on the server; never commit it)
+*.sqlite3
+feedback-uploads/
+
+# Environment and secrets
+.env
+.env.*
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

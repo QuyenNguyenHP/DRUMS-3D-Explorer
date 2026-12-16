@@ -23,7 +23,7 @@ export const drawingSheets = {
         { id: 'ENG3', type: 'TTYC-4C', from: 'ECU 3 (DG#3), terminals 11–15', to: 'DRUMS TB 43–47 (DAG3)', use: 'RS-422 Modbus RTU, DAG3 slave ID 16, 192.168.100.13', cores: offs(43, rsCores('3')) },
         { id: 'PRI', type: '(FA-)TPYC-4, 4 mm²', from: 'Vessel primary supply 24 VDC / 6 A', to: 'DRUMS X12/X13 P01 (+), N01 (−)', use: 'Primary supply (No.1)', cores: [{ a: 'Primary +', b: 'P01 → TB 1', colour: '+' }, { a: 'Primary −', b: 'N01 → TB 2', colour: '−' }] },
         { id: 'BAK', type: '(FA-)TPYC-4, 4 mm²', from: 'Vessel backup supply 24 VDC / 6 A', to: 'DRUMS X12/X13 P02 (+), N02 (−)', use: 'Backup supply (No.2)', cores: [{ a: 'Backup +', b: 'P02 → TB 3', colour: '+' }, { a: 'Backup −', b: 'N02 → TB 4', colour: '−' }] },
-        { id: 'AMS', type: 'CAT5/6', from: 'AMS (vessel)', to: 'DRUMS LR2 (RJ45)', use: 'Modbus TCP' },
+        { id: 'AMS', type: 'CAT5/6', from: 'DRUMS LR2 (RJ45)', to: 'AMS (vessel)', use: 'Modbus TCP, engine data from DRUMS to the AMS' },
         { id: 'NET', type: 'CAT5/6', from: 'Computer network server rack', to: 'DRUMS LR1 (RJ45)', use: 'Internet to the DRUMS server' },
       ],
       notes: [

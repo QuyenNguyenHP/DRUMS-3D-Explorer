@@ -3,12 +3,12 @@ import EngineRoom from './three/EngineRoom.jsx'
 import StepPanel from './ui/StepPanel.jsx'
 import CableCard from './ui/CableCard.jsx'
 import Overview from './ui/Overview.jsx'
-import { overview, onboard } from './data/story.js'
+import { overview, onboard, plainCable } from './data/story.js'
 import { cablesFor, adaptStep, clampEngines, ENG_MIN, ENG_MAX, ENG_DEFAULT } from './data/engines.js'
 import { models } from './data/model.js'
 
 const MODES = [
-  { id: 'overview', label: 'Overview', hint: 'What DRUMS is and where the data goes' },
+  { id: 'overview', label: 'Overview', hint: 'The DRUMS system and its two on-board models, EDA and EAD, side by side' },
   { id: 'onboard', label: 'Arrangement', hint: 'Ship arrangement: where DRUMS sits and how its cables run, 3D' },
 ]
 // The Install & connect tab was removed (EDA 2026-11-28, EAD 2026-11-29); old #…/install links open Arrangement.
@@ -75,7 +75,7 @@ export default function App() {
   )
 
   let content
-  if (mode === 'overview') content = <main className="body"><Overview m={m} step={step} engines={engines} />{panel()}</main>
+  if (mode === 'overview') content = <main className="body"><Overview step={step} engines={engines} />{panel()}</main>
   else if (mode === 'onboard') {
     const cables = cablesFor(modelId, engines)
     const shown = cables.find((c) => c.id === (cHover || cSel))
@@ -100,22 +100,21 @@ export default function App() {
           <div className="canvas-wrap er-wrap">
             <EngineRoom m={m} step={step} state={state} poster={poster} resetN={resetN} doorOpen={door} engines={engines} />
             <div className="er-key">
-              <span><i style={{ background: '#f2b705' }} />{m.id === 'EDA' ? 'RS-422 (TTYC-4C)' : 'RS-422 engines → AMS'}</span>
-              <span><i style={{ background: '#e5484d' }} />24 VDC power</span>
-              <span><i style={{ background: '#2f8ff0' }} />Ethernet</span>
-              
+              <span><i style={{ background: '#f2b705' }} />{m.id === 'EDA' ? 'Engine data' : 'Engine data to AMS (ship’s cables)'}</span>
+              <span><i style={{ background: '#e5484d' }} />Power</span>
+              <span><i style={{ background: '#2f8ff0' }} />Network</span>
             </div>
             {shown && (
               <div className="er-tip">
-                <b>{shown.id}</b> {shown.type}
-                <span>{shown.from}</span><span>→ {shown.to}</span>
+                <b>{plainCable(m.id, shown).name}</b>
+                <span>{plainCable(m.id, shown).text}</span>
               </div>
             )}
             <div className="legend">Drag to orbit · scroll to zoom · right-drag to pan · click a cable for details</div>
           </div>
         </section>
         {panel(
-          cSel && shown && shown.id === cSel ? <CableCard cable={shown} /> : null,
+          cSel && shown && shown.id === cSel ? <CableCard cable={shown} modelId={m.id} /> : null,
           { selCable: cSel, setSelCable: setCSel, setCableHover: setCHover },
         )}
       </main>
@@ -128,12 +127,12 @@ export default function App() {
         <div className="brand">
           <img src="drums-logo.png" alt="" />
         </div>
-        <div className="model-switch model-sel">
+        {mode !== 'overview' && <div className="model-switch model-sel">
           <span>MODEL</span>
           {Object.values(models).map((x) => (
             <button key={x.id} className={modelId === x.id ? 'on' : ''} onClick={() => switchModel(x.id)}>{x.id}</button>
           ))}
-        </div>
+        </div>}
         <nav className="modes">
           {MODES.map((x) => (
             <button key={x.id} className={mode === x.id ? 'on' : ''} onClick={() => switchMode(x.id)} title={x.hint}>{x.label}</button>
@@ -145,7 +144,7 @@ export default function App() {
           <input type="number" min={ENG_MIN} max={ENG_MAX} value={engines} onFocus={(e) => e.target.select()} onChange={(e) => e.target.value !== '' && setEngines(e.target.value)} aria-label="Number of engines" />
           <button onClick={() => setEngines(engines + 1)} disabled={engines >= ENG_MAX} aria-label="More engines">+</button>
         </div>
-        <div className="draft">Draft v0.3</div>
+        <div className="draft">Version 1.0</div>
       </header>
 
       {content}
@@ -172,7 +171,7 @@ function savePoster(m) {
   x.fillStyle = '#ffffff'; x.fillRect(0, 0, c.width, c.height)
   x.fillStyle = '#08111b'; x.font = '800 44px Inter, Segoe UI, Arial'; x.fillText(`${m.title} — how DRUMS is installed on board`, pad, 64)
   x.fillStyle = '#5d738a'; x.font = '400 24px Inter, Segoe UI, Arial'
-  x.fillText(m.id === 'EDA' ? 'Yellow: RS-422 TTYC-4C from each engine ECU · Red: 24 VDC primary + backup supply · Blue: Ethernet (internet, AMS)' : 'Yellow: RS-422 engines → AMS (vessel cabling) · Blue: Ethernet (AMS Modbus TCP, vessel internet) · Red: 24 VDC primary + backup supply', pad, 100)
+  x.fillText(m.id === 'EDA' ? 'Yellow: engine data · Red: main and backup power · Blue: network (internet, AMS)' : 'Yellow: engine data to the AMS (ship’s cables) · Red: main and backup power · Blue: network (internet, AMS)', pad, 100)
   x.drawImage(src, pad, head)
   x.fillStyle = '#8aa0b6'; x.font = '400 20px Inter, Segoe UI, Arial'
   x.fillText('Daikai Engineering Pte Ltd · DRUMS · illustrative layout, not to scale', pad, c.height - 24)

@@ -1,4 +1,4 @@
-# DRUMS 3D Explorer
+# DRUMS Interactive 3D Guide
 
 Interactive web page that presents the **DRUMS hardware** (Daikai Remote Ubiquitous Monitoring System) to customers, shipyards and new colleagues.
 

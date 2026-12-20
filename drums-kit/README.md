@@ -1,4 +1,4 @@
-# DRUMS Kit — version 1.0
+# DRUMS Interactive 3D Guide — version 1.0
 
 Interactive page that introduces the DRUMS hardware: the two on-board models (EDA, the standard, and EAD), what they share, how they differ, and where they are installed on the ship.
 Reference builds: **EDA = DONGBAC DB66-02** (drawing DRUMS2025-001-880AO), **EAD = H-429** (drawing DRUMS2025-002-883RM).
